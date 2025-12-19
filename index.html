@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Você Ganhou! 🎁</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100dvh;
+    background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+.screen {
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+}
+
+.gift {
+    font-size: 120px;
+    cursor: pointer;
+    animation: float 2.8s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-18px); }
+}
+
+.explode {
+    animation: explode .9s forwards;
+}
+
+@keyframes explode {
+    100% { transform: scale(0); opacity: 0; }
+}
+
+.message {
+    display: none;
+    animation: reveal 1s forwards;
+}
+
+@keyframes reveal {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message h1 {
+    font-size: 30px;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #FFD700, #FFB800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.action-btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 18px;
+    font-size: 20px;
+    font-weight: 700;
+    border-radius: 60px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    background: linear-gradient(135deg, #25D366, #1ebe5d);
+}
+
+.form {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.form input, .form select {
+    padding: 16px;
+    border-radius: 40px;
+    border: none;
+    font-size: 16px;
+}
+
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 14px;
+    top: -10px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+    <div id="gift" class="gift">🎁</div>
+
+    <div id="message" class="message">
+        <h1>VOCÊ GANHOU UM<br>CURSO GRÁTIS!</h1>
+
+        <button class="action-btn" id="openForm">RESGATAR AGORA</button>
+
+        <form id="leadForm" class="form">
+    <input name="nome" placeholder="Seu nome" required>
+    <input name="idade" type="number" placeholder="Sua idade" required>
+
+    <select name="escolaridade" required>
+        <option value="">Escolaridade</option>
+        <option>Ensino Fundamental</option>
+        <option>Ensino Médio</option>
+        <option>Ensino Superior</option>
+        <option>Pós-graduação</option>
+    </select>
+
+    <select name="curso_desejado" required>
+        <option value="">Curso Desejado</option>
+        <option>Informática</option>
+        <option>Administração</option>
+        <option>Marketing</option>
+        <option>Farmácia</option>
+        <option>Inglês</option>
+    </select>
+
+    <input type="tel" name="whatsapp" placeholder="WhatsApp com DDD" required>
+
+    <button class="action-btn" type="submit">ENVIAR</button>
+</form>
+
+    </div>
+</div>
+
+<script>
+const gift = document.getElementById('gift');
+const message = document.getElementById('message');
+const openForm = document.getElementById('openForm');
+const form = document.getElementById('leadForm');
+
+let opened = false;
+
+gift.onclick = () => {
+    if (opened) return;
+    opened = true;
+    gift.classList.add('explode');
+    setTimeout(() => {
+        gift.style.display = 'none';
+        message.style.display = 'block';
+    }, 900);
+};
+
+openForm.onclick = () => {
+    openForm.style.display = 'none';
+    form.style.display = 'flex';
+};
+
+form.onsubmit = async (e) => {
+    e.preventDefault();
+
+    const data = new FormData(form);
+
+    await fetch("https://script.google.com/macros/s/AKfycbyNJOWA7o8i9g-aPnTcuXwJ3bdMzFSc7jbD-AxljWlA3onu43MLVO5QxB1YqGfFrzaLog/exec", {
+        method: "POST",
+        body: data
+    });
+
+    alert("Cadastro realizado com sucesso! 🎉");
+    form.reset();
+};
+</script>
+
+</body>
+</html>
